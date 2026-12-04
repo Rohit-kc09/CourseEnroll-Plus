@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CourseEnroll+ - Online Course Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2457a6;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #2457a6;
+            margin: 20px 0 15px;
+            font-size: 19px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .courses label {
+            background: #f1f5fc;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .credit-box {
+            background: #e3efff;
+            color: #2457a6;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #2457a6;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173d7c;
+        }
+
+        #message {
+            margin-top: 20px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 500px) {
+            .courses {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CourseEnroll+</h1>
+        <p>Online Course Registration System</p>
+
+        <form id="courseForm">
+
+            <h2>Student Details</h2>
+
+            <label>Student Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <h2>Select Your Courses</h2>
+
+            <div class="courses">
+
+                <label>
+                    <input type="checkbox" class="course" value="3">
+                    HTML & CSS (3 Credits)
+                </label>
+
+                <label>
+                    <input type="checkbox" class="course" value="4">
+                    JavaScript (4 Credits)
+                </label>
+
+                <label>
+                    <input type="checkbox" class="course" value="3">
+                    Python Programming (3 Credits)
+                </label>
+
+                <label>
+                    <input type="checkbox" class="course" value="4">
+                    C++ Programming (4 Credits)
+                </label>
+
+            </div>
+
+            <h2>Schedule Selection</h2>
+
+            <label>Select Day</label>
+
+            <select id="day" required>
+                <option value="">Choose a day</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+            </select>
+
+            <label>Select Time</label>
+
+            <select id="time" required>
+                <option value="">Choose a time</option>
+                <option>9:00 AM - 10:00 AM</option>
+                <option>10:00 AM - 11:00 AM</option>
+                <option>2:00 PM - 3:00 PM</option>
+                <option>3:00 PM - 4:00 PM</option>
+            </select>
+
+            <h2>Total Credit Hours</h2>
+
+            <div class="credit-box">
+                <span id="credits">0</span> Credits
+            </div>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script>
+
+        const courses = document.querySelectorAll(".course");
+
+        const credits = document.getElementById("credits");
+
+        const form = document.getElementById("courseForm");
+
+        const message = document.getElementById("message");
+
+
+        // Calculate Total Credit Hours
+
+        courses.forEach(course => {
+
+            course.addEventListener("change", function() {
+
+                let total = 0;
+
+                courses.forEach(item => {
+
+                    if (item.checked) {
+                        total += Number(item.value);
+                    }
+
+                });
+
+                credits.textContent = total;
+
+                message.innerHTML = "";
+
+            });
+
+        });
+
+
+        // Form Validation and Registration
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const day = document.getElementById("day").value;
+
+            const time = document.getElementById("time").value;
+
+            let total = 0;
+
+            courses.forEach(course => {
+
+                if (course.checked) {
+                    total += Number(course.value);
+                }
+
+            });
+
+
+            if (total === 0) {
+
+                alert("Please select at least one course!");
+
+                return;
+
+            }
+
+
+            if (name === "" || email === "" ||
+                day === "" || time === "") {
+
+                alert("Please fill all the details!");
+
+                return;
+
+            }
+
+
+            // Display Confirmation Message
+
+            message.innerHTML =
+                "Registration Successful!<br>" +
+                "Welcome, " + name + "!<br>" +
+                "Email: " + email + "<br>" +
+                "Total Credits: " + total + "<br>" +
+                "Schedule: " + day + ", " + time;
+
+        });
+
+    </script>
+
+</body>
+</html>
